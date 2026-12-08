@@ -11,7 +11,7 @@ const fmt=(n:number)=>new Intl.NumberFormat("en-CA",{style:"currency",currency:"
 const icons:Record<string,any>={Groceries:ShoppingBag,Housing:House,Transport:Car,Dining:Utensils,Entertainment:Clapperboard,Income:BriefcaseBusiness};
 export default function Home(){
  const [theme,setTheme]=useState<"dark"|"light">("dark");
- const [tx,setTx]=useState<Tx[]>(initial),[budgets,setBudgets]=useState(initialBudgets),[tab,setTab]=useState("Overview"),[query,setQuery]=useState(""),[show,setShow]=useState(false),[name,setName]=useState(""),[category,setCategory]=useState("Groceries"),[amount,setAmount]=useState(""),[type,setType]=useState<"income"|"expense">("expense"),[goals,setGoals]=useState([{name:"Emergency fund",saved:6250,target:10000,icon:"🛟"},{name:"Japan trip",saved:1820,target:3500,icon:"✈️"}]);
+ const [tx,setTx]=useState<Tx[]>(initial),[budgets,setBudgets]=useState(initialBudgets),[tab,setTab]=useState("Overview"),[query,setQuery]=useState(""),[show,setShow]=useState(false),[name,setName]=useState(""),[category,setCategory]=useState("Groceries"),[amount,setAmount]=useState(""),[type,setType]=useState<"income"|"expense">("expense"),[goals,setGoals]=useState([{name:"Emergency fund", saved:6250, target:10000, icon:"🛟"},{name:"Japan trip",saved:1820,target:3500,icon:"✈️"}]);
  useEffect(()=>{const saved=localStorage.getItem("pocket-budget-theme");if(saved==="light"||saved==="dark")setTheme(saved)},[]);
  useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem("pocket-budget-theme",theme)},[theme]);
  useEffect(()=>{try{const s=localStorage.getItem("pocket-budget");if(s){const d=JSON.parse(s);setTx(d.tx??initial);setBudgets(d.budgets??initialBudgets);setGoals(d.goals??goals)}}catch{}},[]);
