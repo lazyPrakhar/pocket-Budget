@@ -1,21 +1,24 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
+import {loadLocalState,saveLocalState} from "../lib/local-store";
 import {Area,AreaChart,CartesianGrid,ResponsiveContainer,Tooltip,XAxis,YAxis,PieChart,Pie,Cell} from "recharts";
 import {Wallet,Plus,ArrowDownLeft,ArrowUpRight,Target,Search,Download,Trash2,ShoppingBag,House,Car,Utensils,Clapperboard,BriefcaseBusiness,Moon,Sun} from "lucide-react";
 type Tx={id:number;name:string;category:string;date:string;amount:number;type:"income"|"expense"};
 type Budget={category:string;limit:number;spent:number;color:string};
 const initial:Tx[]=[{id:1,name:"Whole Foods Market",category:"Groceries",date:"2026-12-08",amount:84.32,type:"expense"},{id:2,name:"Monthly salary",category:"Income",date:"2026-12-07",amount:3850,type:"income"},{id:3,name:"Monthly rent",category:"Housing",date:"2026-12-05",amount:1450,type:"expense"},{id:4,name:"Presto reload",category:"Transport",date:"2026-12-04",amount:50,type:"expense"},{id:5,name:"Netflix",category:"Entertainment",date:"2026-12-03",amount:18.99,type:"expense"},{id:6,name:"Coffee shop",category:"Dining",date:"2026-12-02",amount:7.85,type:"expense"}];
 const initialBudgets:Budget[]=[{category:"Housing",limit:1600,spent:1450,color:"#7c83f6"},{category:"Groceries",limit:500,spent:286,color:"#35b99a"},{category:"Dining",limit:220,spent:164,color:"#f0a45b"},{category:"Transport",limit:180,spent:92,color:"#61a8e8"},{category:"Entertainment",limit:120,spent:68,color:"#d58bc8"}];
+const initialGoals=[{name:"Emergency fund", saved:6250, target:10000, icon:"🛟"},{name:"Japan trip",saved:1820,target:3500,icon:"✈️"}];
 const cash=[{day:"Nov 10",income:320,expense:170},{day:"Nov 13",income:180,expense:210},{day:"Nov 16",income:260,expense:145},{day:"Nov 19",income:220,expense:270},{day:"Nov 22",income:410,expense:190},{day:"Nov 25",income:280,expense:230},{day:"Nov 28",income:380,expense:160},{day:"Dec 1",income:240,expense:210},{day:"Dec 4",income:310,expense:185},{day:"Dec 7",income:420,expense:245}];
 const fmt=(n:number)=>new Intl.NumberFormat("en-CA",{style:"currency",currency:"CAD"}).format(n);
 const icons:Record<string,any>={Groceries:ShoppingBag,Housing:House,Transport:Car,Dining:Utensils,Entertainment:Clapperboard,Income:BriefcaseBusiness};
 export default function Home(){
  const [theme,setTheme]=useState<"dark"|"light">("dark");
- const [tx,setTx]=useState<Tx[]>(initial),[budgets,setBudgets]=useState(initialBudgets),[tab,setTab]=useState("Overview"),[query,setQuery]=useState(""),[show,setShow]=useState(false),[name,setName]=useState(""),[category,setCategory]=useState("Groceries"),[amount,setAmount]=useState(""),[type,setType]=useState<"income"|"expense">("expense"),[goals,setGoals]=useState([{name:"Emergency fund", saved:6250, target:10000, icon:"🛟"},{name:"Japan trip",saved:1820,target:3500,icon:"✈️"}]);
+ const [hydrated,setHydrated]=useState(false);
+ const [tx,setTx]=useState<Tx[]>(initial),[budgets,setBudgets]=useState(initialBudgets),[tab,setTab]=useState("Overview"),[query,setQuery]=useState(""),[show,setShow]=useState(false),[name,setName]=useState(""),[category,setCategory]=useState("Groceries"),[amount,setAmount]=useState(""),[type,setType]=useState<"income"|"expense">("expense"),[goals,setGoals]=useState(initialGoals);
  useEffect(()=>{const saved=localStorage.getItem("pocket-budget-theme");if(saved==="light"||saved==="dark")setTheme(saved)},[]);
  useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem("pocket-budget-theme",theme)},[theme]);
- useEffect(()=>{try{const s=localStorage.getItem("pocket-budget");if(s){const d=JSON.parse(s);setTx(d.tx??initial);setBudgets(d.budgets??initialBudgets);setGoals(d.goals??goals)}}catch{}},[]);
- useEffect(()=>{localStorage.setItem("pocket-budget",JSON.stringify({tx,budgets,goals}))},[tx,budgets,goals]);
+ useEffect(()=>{let active=true;void loadLocalState({tx:initial,budgets:initialBudgets,goals:initialGoals}).then(d=>{if(!active)return;setTx(d.tx??initial);setBudgets(d.budgets??initialBudgets);setGoals(d.goals??initialGoals)}).finally(()=>{if(active)setHydrated(true)});return()=>{active=false}},[]);
+ useEffect(()=>{if(hydrated)void saveLocalState({tx,budgets,goals})},[tx,budgets,goals,hydrated]);
  const income=tx.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0),expenses=tx.filter(t=>t.type==="expense").reduce((s,t)=>s+t.amount,0),spent=budgets.reduce((s,b)=>s+b.spent,0),limit=budgets.reduce((s,b)=>s+b.limit,0);
  const filtered=useMemo(()=>tx.filter(t=>(t.name+t.category).toLowerCase().includes(query.toLowerCase())),[tx,query]);
  function add(e:React.FormEvent){e.preventDefault();const n=Number(amount);if(!name.trim()||n<=0)return;const cat=type==="income"?"Income":category;setTx([{id:Date.now(),name:name.trim(),category:cat,date:new Date().toISOString().slice(0,10),amount:n,type},...tx]);if(type==="expense")setBudgets(bs=>bs.map(b=>b.category===cat?{...b,spent:b.spent+n}:b));setName("");setAmount("");setShow(false)}
