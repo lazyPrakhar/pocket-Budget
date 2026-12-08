@@ -11,7 +11,7 @@ Use this sheet before investigating a repeat failure. Add a record whenever a fa
 | DATA-002 | Legacy migration | Existing data missing after upgrade | Preserve localStorage source; inspect migration logs; compare export counts |
 | DEPLOY-001 | Vercel build/deploy | Deployment ERROR or build failure | Deployment events, commit SHA, build command, env var names only |
 | AUTH-001 | Authentication (future) | Sign-in/session failures | Provider status, redirect allowlist, cookies, server logs |
-| SYNC-001 | Sync conflicts (future) | Device copies diverge or repeat writes | Idempotency key, server cursor, conflict policy, client clock assumptions |
+| SYNC-001 | Sync conflicts (future) | Device copies diverge or repeat writes | Idempotency key, server cursor, conflict policy, client clock assumptions |\n| CSS-001 | CSS compatibility warning | Autoprefixer warns that end alignment has mixed support | Prefer flex-start / flex-end for cross-browser alignment values |
 ## Incident record template
 ### [ID] — Short symptom
 - **First observed:**
