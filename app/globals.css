@@ -5,7 +5,7 @@
 
 
 :root{color-scheme:dark;--ink:#e7edf5;--muted:#9aa8b8;--line:#273344;--bg:#101722;--surface:#182231;--surface-2:#202d3e;--text-soft:#a9b5c4}
-:root[data-theme="light]{color-scheme:light;--ink:#202938;--muted:#8b95a3;--line:#edf0f3;--bg:#f7f8fa;--surface:#fff;--surface-2:#f0f2f5;--text-soft:#929ba8}
+:root[data-theme="light"]{color-scheme:light;--ink:#202938;--muted:#8b95a3;--line:#edf0f3;--bg:#f7f8fa;--surface:#fff;--surface-2:#f0f2f5;--text-soft:#929ba8}
 :root[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
 :root[data-theme="dark"] .side,:root[data-theme="dark"] .top,:root[data-theme="dark"] .card,:root[data-theme="dark"] .panel,:root[data-theme="dark"] .modal{background:var(--surface);border-color:var(--line);color:var(--ink)}
 :root[data-theme="dark"] .nav button{color:#a8b4c3}
