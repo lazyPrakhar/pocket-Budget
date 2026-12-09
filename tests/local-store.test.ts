@@ -54,6 +54,23 @@ describe("local-first persistence and migration", () => {
     expect(localStorage.getItem(legacyKey)).toBe(JSON.stringify(fixture));
   });
 
+  it("does not resurrect stale legacy transactions after the IndexedDB record is intentionally emptied", async () => {
+    const stale = { ...fixture, tx: [{ id: 999, name: "Deleted demo", amount: 10, type: "expense" }] };
+    localStorage.setItem(legacyKey, JSON.stringify(stale));
+    await saveLocalState({ tx: [], budgets: fixture.budgets, goals: fixture.goals });
+    const loaded = await loadLocalState({ tx: [], budgets: [], goals: [] });
+    expect(loaded.tx).toEqual([]);
+    expect(JSON.parse(localStorage.getItem(legacyKey) ?? "{}").tx).toEqual([]);
+  });
+
+  it("serializes rapid writes and preserves the latest CRUD state", async () => {
+    const first = { ...fixture, tx: [{ id: 1, name: "First", amount: 1, type: "expense" }] };
+    const latest = { ...fixture, tx: [{ id: 2, name: "Latest", amount: 2, type: "expense" }] };
+    await Promise.all([saveLocalState(first), saveLocalState(latest)]);
+    const loaded = await loadLocalState({ tx: [], budgets: [], goals: [] });
+    expect(loaded.tx).toEqual(latest.tx);
+  });
+
   it("falls back to the legacy localStorage copy when IndexedDB is unavailable", async () => {
     localStorage.setItem(legacyKey, JSON.stringify(fixture));
     vi.stubGlobal("indexedDB", undefined);
