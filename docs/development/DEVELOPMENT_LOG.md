@@ -7,9 +7,13 @@ This is the durable, append-only record of project work. Add new cycle entries a
 - **Scope:** PWA metadata, service worker, offline fallback, IndexedDB persistence, safe localStorage migration, client diagnostics, and engineering documentation.
 - **Decisions:** Email/password authentication later; full offline capability; manual transaction entry and CSV import initially; local-first with cloud sync later.
 - **Implementation:** PWA shell and IndexedDB migration are being introduced without deleting legacy data. Cloud sync is not implemented in this cycle.
-- **Validation:** Pending CI build and preview deployment.
-- **Errors:** None confirmed at log creation.
-- **Next:** Verify build, installability, migration behavior, and offline navigation; then update this entry with commit and deployment evidence.
+- **Pull request:** https://github.com/lazyPrakhar/pocket-Budget/pull/1
+- **Validated commit:** c9912ef14355b7781b8c6484d9dc1bfa69f91c45
+- **Validation:** GitHub Actions build check passed; Vercel preview deployment dpl_5Uvks9bPNKdRYFCn3UBwcAUCA18S reached READY.
+- **Preview:** https://pocket-budget-git-feat-phase-1-pwa-1cc5b7-bestgreatmail00-7113.vercel.app
+- **Manual QA:** Real-device installation, offline launch, and migration fixture checks remain pending.
+- **Errors:** CSS-001 compatibility warning corrected; subsequent build passed.
+- **Next:** Complete real-device QA and migration tests before merge.
 ## Cycle entry template
 ### Cycle NNN — Short title
 - **Status:** Planned / In progress / Blocked / Complete
