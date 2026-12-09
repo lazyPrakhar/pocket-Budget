@@ -62,6 +62,12 @@ describe("local-first persistence and migration", () => {
     expect(loaded).toEqual(fixture);
   });
 
+  it("keeps saving through the legacy store when IndexedDB is unavailable", async () => {
+    vi.stubGlobal("indexedDB", undefined);
+    await saveLocalState(fixture);
+    expect(localStorage.getItem(legacyKey)).toBe(JSON.stringify(fixture));
+  });
+
   it("returns safe defaults when the legacy record contains malformed JSON", async () => {
     const fallback = { tx: [], budgets: [], goals: [] };
     localStorage.setItem(legacyKey, "{not valid json");
