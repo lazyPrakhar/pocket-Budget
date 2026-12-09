@@ -3,15 +3,17 @@ const DB_NAME = "pocket-budget-local";
 const DB_VERSION = 1;
 const STATE_STORE = "state";
 const STATE_KEY = "primary";
+const LEGACY_KEY = "pocket-budget";
 type StoredState = { tx?: unknown[]; budgets?: unknown[]; goals?: unknown[]; [key: string]: unknown };
+
 function openDatabase(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    if (typeof indexedDB === "undefined") { reject(new Error("IndexedDB is unavailable in this browser")); return; }
+    if (typeof indexedDB === "undefined") { reject(new Error("IndexedDB is unavailable")); return; }
     const request = indexedDB.open(DB_NAME, DB_VERSION);
     request.onupgradeneeded = () => { if (!request.result.objectStoreNames.contains(STATE_STORE)) request.result.createObjectStore(STATE_STORE); };
-    request.onsuccess = () => resolve(request.result);
+    request.onsuccess = () => { request.result.onversionchange = () => request.result.close(); resolve(request.result); };
     request.onerror = () => reject(request.error ?? new Error("Unable to open local database"));
-    request.onblocked = () => reject(new Error("Local database upgrade is blocked by another tab"));
+    request.onblocked = () => reject(new Error("Local database upgrade is blocked"));
   });
 }
 function readState(db: IDBDatabase): Promise<StoredState | undefined> {
@@ -30,32 +32,48 @@ function writeState(db: IDBDatabase, value: StoredState): Promise<void> {
     transaction.onabort = () => reject(transaction.error ?? new Error("Local database write was aborted"));
   });
 }
+function readLegacy<T extends StoredState>(fallback: T): T {
+  try {
+    const raw = localStorage.getItem(LEGACY_KEY);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw) as T;
+    if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.tx)) return fallback;
+    return parsed;
+  } catch (error) { logClientError("legacy-storage-load", error); return fallback; }
+}
+
 export async function loadLocalState<T extends StoredState>(fallback: T): Promise<T> {
   let db: IDBDatabase | undefined;
   try {
     db = await openDatabase();
     const current = await readState(db);
-    if (current) return current as T;
-    // One-time, non-destructive migration from the original localStorage MVP.
-    const legacy = localStorage.getItem("pocket-budget");
-    if (legacy) { const parsed = JSON.parse(legacy) as T; await writeState(db, parsed); return parsed; }
-    return fallback;
+    // The IndexedDB record is authoritative, including an intentionally empty transaction array.
+    if (current !== undefined) return current as T;
+    // Import legacy localStorage exactly once, only when the database has no primary record.
+    const legacy = readLegacy<T>(fallback);
+    await writeState(db, legacy);
+    return legacy;
   } catch (error) {
-    logClientError("local-storage-load", error);
-    try { const legacy = localStorage.getItem("pocket-budget"); return legacy ? JSON.parse(legacy) as T : fallback; }
-    catch (fallbackError) { logClientError("legacy-storage-load", fallbackError); return fallback; }
+    logClientError("indexeddb-load", error);
+    // localStorage is used only as a fallback when IndexedDB cannot be opened/read.
+    return readLegacy(fallback);
   } finally { db?.close(); }
 }
-export async function saveLocalState(value: StoredState): Promise<void> {
-  let db: IDBDatabase | undefined;
-  try {
-    db = await openDatabase();
-    await writeState(db, value);
-    // Retain a compatibility copy until cloud sync has been implemented and verified.
-    localStorage.setItem("pocket-budget", JSON.stringify(value));
-  } catch (error) {
-    logClientError("local-storage-save", error);
-    try { localStorage.setItem("pocket-budget", JSON.stringify(value)); }
-    catch (fallbackError) { logClientError("legacy-storage-save", fallbackError); }
-  } finally { db?.close(); }
+
+// Serialize writes so rapid CRUD actions cannot complete out of order.
+let writeQueue: Promise<void> = Promise.resolve();
+export function saveLocalState(value: StoredState): Promise<void> {
+  const snapshot = structuredClone(value);
+  writeQueue = writeQueue.then(async () => {
+    let db: IDBDatabase | undefined;
+    try {
+      db = await openDatabase();
+      await writeState(db, snapshot);
+    } catch (error) {
+      logClientError("indexeddb-save", error);
+      try { localStorage.setItem(LEGACY_KEY, JSON.stringify(snapshot)); }
+      catch (fallbackError) { logClientError("legacy-storage-save", fallbackError); }
+    } finally { db?.close(); }
+  });
+  return writeQueue;
 }
