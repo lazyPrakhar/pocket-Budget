@@ -10,7 +10,9 @@ A responsive, CAD-first personal budgeting app built with Next.js, TypeScript, a
 - Savings goals and contributions
 - Search transactions and export to CSV
 - Responsive desktop and mobile navigation
-- Browser-local persistence with localStorage
+- Installable Progressive Web App (PWA) with an offline fallback
+- IndexedDB local persistence with a non-destructive localStorage migration
+- Privacy-conscious client diagnostics
 
 ## Run locally
 Requires Node.js 20.9+.
@@ -23,12 +25,18 @@ npm run dev
 Open http://localhost:3000.
 
 ## Data handling
-This MVP stores data in the current browser using localStorage. It does not connect to bank accounts or transmit financial data to a server. Demo transactions are included for the first launch.
+Pocket Budget is local-first. Phase 1 uses IndexedDB for preferred browser-local persistence and migrates the existing localStorage record without deleting it. If IndexedDB is unavailable, the app falls back to localStorage. No account, bank connection, or cloud sync is active yet. Demo transactions are included for the first launch.
+
+## Install as an app
+Open Pocket Budget in a supported browser and use its Install app / Add to Home Screen option. On iPhone and iPad, open the site in Safari, tap Share, then Add to Home Screen. The PWA shell includes an offline fallback; previously saved financial data is stored locally on the device.
+
+## Engineering documentation
+See [docs/README.md](docs/README.md) for the architecture, development-cycle log, error catalog, operational runbook, migration plan, architecture decisions, and scale strategy.
 
 ## Deploy
 Import this repository into Vercel and use the default Next.js build settings. No environment variables are required.
 
 ## Roadmap
-Authentication and cloud sync, CSV import, recurring transactions, customizable categories, multi-currency support, and automated tests.
+Email/password authentication, secure cloud sync, CSV import, recurring transactions, customizable categories, multi-currency support, automated tests, and centralized observability.
 
 Pocket Budget is a budgeting tool, not a bank, tax service, investment platform, or financial adviser.
