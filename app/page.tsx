@@ -13,13 +13,15 @@ const fmt=(n:number)=>new Intl.NumberFormat("en-CA",{style:"currency",currency:"
 const icons:Record<string,any>={Groceries:ShoppingBag,Housing:House,Transport:Car,Dining:Utensils,Entertainment:Clapperboard,Income:BriefcaseBusiness};
 export default function Home(){
  const [theme,setTheme]=useState<"dark"|"light">("dark");
- const [hydrated,setHydrated]=useState(false);\n const [menuOpen,setMenuOpen]=useState(false);
+ const [hydrated,setHydrated]=useState(false);
+ const [menuOpen,setMenuOpen]=useState(false);
  const [tx,setTx]=useState<Tx[]>(initial),[budgets,setBudgets]=useState(initialBudgets),[tab,setTab]=useState("Overview"),[query,setQuery]=useState(""),[show,setShow]=useState(false),[editingId,setEditingId]=useState<number|null>(null),[name,setName]=useState(""),[category,setCategory]=useState("Groceries"),[amount,setAmount]=useState(""),[type,setType]=useState<"income"|"expense">("expense"),[goals,setGoals]=useState(initialGoals);
  useEffect(()=>{const saved=localStorage.getItem("pocket-budget-theme");if(saved==="light"||saved==="dark")setTheme(saved)},[]);
  useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem("pocket-budget-theme",theme)},[theme]);
  useEffect(()=>{let active=true;void loadLocalState({tx:initial,budgets:initialBudgets,goals:initialGoals}).then(d=>{if(!active)return;setTx(d.tx??initial);setBudgets((d.budgets??initialBudgets).map((b:Budget)=>({...b,spent:0})));setGoals(d.goals??initialGoals)}).finally(()=>{if(active)setHydrated(true)});return()=>{active=false}},[]);
  useEffect(()=>{if(hydrated)void saveLocalState({tx,budgets,goals})},[tx,budgets,goals,hydrated]);
- const liveBudgets=budgets.map(b=>({...b,spent:tx.filter(t=>t.type==="expense"&&t.category===b.category).reduce((sum,t)=>sum+t.amount,0)}));\n const income=tx.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0),expenses=tx.filter(t=>t.type==="expense").reduce((s,t)=>s+t.amount,0),spent=liveBudgets.reduce((s,b)=>s+b.spent,0),limit=budgets.reduce((s,b)=>s+b.limit,0);
+ const liveBudgets=budgets.map(b=>({...b,spent:tx.filter(t=>t.type==="expense"&&t.category===b.category).reduce((sum,t)=>sum+t.amount,0)}));
+ const income=tx.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0),expenses=tx.filter(t=>t.type==="expense").reduce((s,t)=>s+t.amount,0),spent=liveBudgets.reduce((s,b)=>s+b.spent,0),limit=budgets.reduce((s,b)=>s+b.limit,0);
  const filtered=useMemo(()=>tx.filter(t=>(t.name+t.category).toLowerCase().includes(query.toLowerCase())),[tx,query]);
  if(!hydrated)return <div className="shell"><main className="main"><div className="content"><p className="sub">Loading your saved Pocket Budget data…</p></div></main></div>;
  function add(e:React.FormEvent){e.preventDefault();const n=Number(amount);if(!name.trim()||!Number.isFinite(n)||n<=0)return;const cat=type==="income"?"Income":category;if(editingId!==null){setTx(xs=>xs.map(t=>t.id===editingId?{...t,name:name.trim(),category:cat,amount:n,type}:t))}else{setTx(xs=>[{id:Date.now(),name:name.trim(),category:cat,date:new Date().toISOString().slice(0,10),amount:n,type},...xs])}setEditingId(null);setName("");setAmount("");setShow(false)}
