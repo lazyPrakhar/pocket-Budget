@@ -1,4 +1,15 @@
-# Development cycle log
+## Cycle 002 — Mobile navigation, storage integrity, and transaction CRUD
+- **Status:** In progress — CI and preview validation pending
+- **Date:** 2026-12-08
+- **Branch / PR:** feat/phase-1-pwa-offline-foundation · https://github.com/lazyPrakhar/pocket-Budget/pull/1
+- **Scope:** Fix mobile navigation drawer; make IndexedDB authoritative with a synchronized localStorage recovery copy and serialized writes; prevent stale legacy data from replacing an intentionally empty database record; derive budget spending from transactions; add transaction edit support and validate positive finite amounts.
+- **Implementation notes:** The primary IndexedDB record is now authoritative even when `tx: []`. Legacy localStorage is imported only if no primary record exists and IndexedDB is readable. When IndexedDB is unavailable, localStorage remains the fallback. Budget spend is computed from current expense transactions rather than independently incremented/decremented state.
+- **Commits:** d654620bf89cb652b29febe31bc90fb0ff59b7e1; 06272fbf8aab12dcd5dfd08f04f965c794048deb; 15d4ca156d5246c342b2f283a0743f2225cc4240; 7fce8af9b629e91775a62b1f9e8fddce1d498c08; 5e1a89539daabc0baa1486231bd8558dcadfe117; 6115a01283044fcabae99ff9f50ad60a01be8eeb
+- **Tests and checks:** Added regression tests for intentional empty state and ordered writes; CI result pending.
+- **Deployment:** Preview validation pending; production unchanged.
+- **Risks / follow-ups:** Confirm on-device mobile drawer, browser storage persistence, and existing-user migration behavior. A committed npm lockfile is still required for reproducible `npm ci`.
+- **Next:** Verify CI/build, inspect preview, then complete real-device QA before merging.
+\n# Development cycle log
 This is the durable, append-only record of project work. Add new cycle entries at the top. Do not mark a cycle complete until acceptance checks and deployment evidence are available.
 ## Cycle 001 — Automated local persistence tests
 - **Status:** In progress
