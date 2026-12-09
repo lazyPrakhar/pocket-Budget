@@ -2,6 +2,10 @@
 
 Run on the Vercel preview deployment and at least one real mobile device.
 
+## Automated local-data tests
+- [ ] Run `npm test` and confirm migration, idempotent reload, persistence round-trip, IndexedDB-unavailable fallback, and malformed JSON fallback tests pass.
+- [ ] Keep test fixtures synthetic; never use personal financial data.
+
 ## Installability
 - [ ] Manifest is served with the expected name, start URL, scope, standalone display, theme, and icon.
 - [ ] Browser offers Install app / Add to Home Screen where supported.
