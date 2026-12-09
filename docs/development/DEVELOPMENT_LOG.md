@@ -9,7 +9,8 @@
 - **Deployment:** Preview validation pending; production unchanged.
 - **Risks / follow-ups:** Confirm on-device mobile drawer, browser storage persistence, and existing-user migration behavior. A committed npm lockfile is still required for reproducible `npm ci`.
 - **Next:** Verify CI/build, inspect preview, then complete real-device QA before merging.
-\n# Development cycle log
+
+# Development cycle log
 This is the durable, append-only record of project work. Add new cycle entries at the top. Do not mark a cycle complete until acceptance checks and deployment evidence are available.
 ## Cycle 001 — Automated local persistence tests
 - **Status:** In progress
@@ -22,7 +23,8 @@ This is the durable, append-only record of project work. Add new cycle entries a
 - **Errors and fixes:** None confirmed yet. See DATA-001 / DATA-002 for troubleshooting categories.
 - **Risks / follow-ups:** No committed npm lockfile yet; CI currently uses npm install. Generate and commit package-lock.json before treating builds as reproducible. Test browser installation/offline behavior on real devices.
 - **Next cycle:** Add service-worker tests, CSV import validation, and transaction data integrity coverage after this test suite passes.
-\n## Cycle 000 — Phase 1 PWA and local-first foundation
+
+## Cycle 000 — Phase 1 PWA and local-first foundation
 - **Status:** In progress
 - **Date:** 2026-12-08
 - **Branch:** feat/phase-1-pwa-offline-foundation
