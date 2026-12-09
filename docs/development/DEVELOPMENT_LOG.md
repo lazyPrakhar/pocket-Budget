@@ -1,6 +1,17 @@
 # Development cycle log
 This is the durable, append-only record of project work. Add new cycle entries at the top. Do not mark a cycle complete until acceptance checks and deployment evidence are available.
-## Cycle 000 — Phase 1 PWA and local-first foundation
+## Cycle 001 — Automated local persistence tests
+- **Status:** In progress
+- **Date:** 2026-12-08
+- **Branch:** feat/phase-1-pwa-offline-foundation
+- **Scope:** Add Vitest and fake IndexedDB coverage for migration, idempotency, persistence round-trip, IndexedDB fallback, and malformed legacy data; add tests to CI.
+- **Commits:** 63c92206d892021ca5dae098ad30fe891e41c9d1; 6936ac21e6bcbf646fc824e027abe6a3f043e44d; df88c56ee2381d1f771cf4700f584874c85be534; 226f0053cebd3c2f7c430e77ab9863300a47f13e
+- **Tests and checks:** Pending CI run for `npm test` and `npm run build`.
+- **Deployment:** Preview build pending.
+- **Errors and fixes:** None confirmed yet. See DATA-001 / DATA-002 for troubleshooting categories.
+- **Risks / follow-ups:** No committed npm lockfile yet; CI currently uses npm install. Generate and commit package-lock.json before treating builds as reproducible. Test browser installation/offline behavior on real devices.
+- **Next cycle:** Add service-worker tests, CSV import validation, and transaction data integrity coverage after this test suite passes.
+\n## Cycle 000 — Phase 1 PWA and local-first foundation
 - **Status:** In progress
 - **Date:** 2026-12-08
 - **Branch:** feat/phase-1-pwa-offline-foundation
