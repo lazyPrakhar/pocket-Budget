@@ -68,7 +68,8 @@ export function saveLocalState(value: StoredState): Promise<void> {
     let db: IDBDatabase | undefined;
     try {
       db = await openDatabase();
-      await writeState(db, snapshot);\n      // Keep a current recovery copy for browsers where IndexedDB later becomes unavailable.\n      try { localStorage.setItem(LEGACY_KEY, JSON.stringify(snapshot)); }\n      catch (mirrorError) { logClientError("legacy-storage-mirror", mirrorError); }
+      await writeState(db, snapshot);
+      // Keep a current recovery copy for browsers where IndexedDB later becomes unavailable.\n      try { localStorage.setItem(LEGACY_KEY, JSON.stringify(snapshot)); }\n      catch (mirrorError) { logClientError("legacy-storage-mirror", mirrorError); }
     } catch (error) {
       logClientError("indexeddb-save", error);
       try { localStorage.setItem(LEGACY_KEY, JSON.stringify(snapshot)); }
