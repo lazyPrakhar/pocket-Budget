@@ -24,4 +24,4 @@
 .theme-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--surface);color:var(--ink);font-size:11px}
 :root[data-theme="light"] .theme-toggle{background:#fff}
 @media(max-width:720px){.topactions{gap:8px}.theme-toggle{padding:8px}.theme-toggle span{display:none}}
-\n@media(max-width:720px){.side.side-open{display:flex;z-index:42;top:58px;bottom:0;width:min(82vw,300px);box-shadow:12px 0 35px #0004}.menu-backdrop{position:fixed;inset:58px 0 0;z-index:40;border:0;background:#10172288}.mobilemenu{position:relative;z-index:45}}\n
+@media(max-width:720px){.side.side-open{display:flex;z-index:42;top:58px;bottom:0;width:min(82vw,300px);box-shadow:12px 0 35px #0004}.menu-backdrop{position:fixed;inset:58px 0 0;z-index:40;border:0;background:#10172288}.mobilemenu{position:relative;z-index:45}}
