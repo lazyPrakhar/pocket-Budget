@@ -1,13 +1,13 @@
 ## Cycle 003 — Storage recovery reconciliation and reliability checks
-- **Status:** In progress — automated CI and preview validation pending; real-device QA not yet performed
+- **Status:** Automated CI passed; Vercel preview READY; awaiting review/merge and real-device QA.
 - **Date:** 2026-12-15
-- **Branch:** fix/phase-2-storage-reliability
+- **Branch / PR:** fix/phase-2-storage-reliability · https://github.com/lazyPrakhar/pocket-Budget/pull/2
 - **Scope:** Prevent stale IndexedDB snapshots from overriding newer localStorage recovery data after an IndexedDB outage; add a revisioned recovery envelope while retaining compatibility with the legacy unwrapped state format; add outage/recovery regression coverage.
 - **Implementation notes:** Both IndexedDB and the local recovery copy now carry a monotonic revision. On load, a newer recovery copy is reconciled into IndexedDB before returning. Old unwrapped records are treated as revision zero and remain readable. Writes remain serialized.
-- **Tests and checks:** Added a regression for saving during an IndexedDB outage followed by IndexedDB recovery. CI pending; no local execution evidence recorded.
-- **Deployment:** No deployment from this branch yet; production remains on the Phase 1 merge.
-- **Risks / follow-ups:** A committed npm lockfile is still missing, so reproducible `npm ci` is not yet enabled. Real-device PWA install/offline checks remain manual and pending. Validate quota-exceeded and browser-private-mode behavior.
-- **Next:** Run CI and preview; address failures; complete browser/device checklist; generate and commit a real lockfile before switching CI to `npm ci`.
+- **Tests and checks:** GitHub Actions run #32 (commit 6c2cae4) passed all steps: npm install, npm test, npm run build. New outage/recovery regression included. No local test run claimed.
+- **Deployment:** Vercel preview dpl_iJfN4RsLUherjEkPqP9eTSji364L reached READY: https://pocket-budget-6r1eph2pl-bestgreatmail00-7113.vercel.app. Production remains unchanged.
+- **Risks / follow-ups:** A committed npm lockfile is still missing, so CI remains on npm install and is not yet reproducible via npm ci. Real-device PWA install/offline checks remain manual and pending. Validate quota-exceeded and browser-private-mode behavior.
+- **Next:** Review preview; generate and commit a real lockfile; switch CI to npm ci in a separate validated change; complete browser/device checklist before considering the cycle complete.
 
 ## Cycle 002 — Mobile navigation, storage integrity, and transaction CRUD
 - **Status:** Complete — merged to main; post-merge Actions passed and production deployment reached READY. Real-device QA remains a follow-up.
