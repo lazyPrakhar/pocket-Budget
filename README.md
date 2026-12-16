@@ -4,7 +4,7 @@ A responsive, CAD-first personal budgeting app built with Next.js, TypeScript, a
 
 ## Features
 - Dashboard for income, expenses, cash flow, and budget remaining
-- Add and remove income and expense transactions
+- Add, edit, and remove income and expense transactions
 - Category budgets with progress indicators
 - Spending breakdown and cash-flow charts
 - Savings goals and contributions
