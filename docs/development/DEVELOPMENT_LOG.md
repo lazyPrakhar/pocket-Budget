@@ -71,3 +71,11 @@ This is the durable, append-only record of project work. Add new cycle entries a
 - **Errors and fixes:** category and error-catalog reference
 - **Risks / follow-ups:**
 - **Next:**
+
+### Cycle 005 — Dependency security remediation
+- **Status:** In progress
+- **Scope:** Patch the vulnerable framework and test-tool dependency paths identified by Actions run #39.
+- **Changes:** Pin the supported Next.js 15 maintenance line to the patched 15.5.31 baseline; align eslint-config-next; move Vitest to 5.1.0; enforce PostCSS 8.5.35 through npm overrides to cover nested copies.
+- **Evidence:** Prior commit passed lint, all 8 local-store tests, and Next.js production build; Vercel preview reached Ready. Dependency remediation is pending a fresh install, audit, tests, and build.
+- **Risks / follow-ups:** Recharts 2.x is deprecated but its v3 migration is a separate potentially breaking UI change; defer until chart regression testing. Physical-device PWA/offline QA remains outstanding. Lockfile generation remains required before switching CI from npm install to npm ci.
+- **Next:** Verify zero audit findings (or document any remaining package-specific advisory), generate and commit package-lock.json, rerun CI and preview, then merge and promote only after checks pass.
