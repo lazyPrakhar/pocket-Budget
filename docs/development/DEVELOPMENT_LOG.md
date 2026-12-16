@@ -1,3 +1,13 @@
+## Cycle 004 — Production hygiene and dashboard data integrity
+- **Status:** In progress — automated validation pending.
+- **Date:** 2026-12-15
+- **Branch / PR:** fix/phase-2-storage-reliability · https://github.com/lazyPrakhar/pocket-Budget/pull/2
+- **Scope:** Audit direct dependencies and repository artifacts; remove unused imports; eliminate fabricated first-run transactions/goals; derive cash-flow visualization from persisted transactions; make lint a CI gate.
+- **Dependency audit:** All declared runtime packages are currently justified: Next.js/React power the app, Recharts renders the dashboard charts, and lucide-react supplies interface icons. Test/type/lint packages are development-only and used by CI or tests. No package removal is recommended without replacing a real feature.
+- **Repository hygiene:** No obvious committed build output or dependency directory found in the tracked tree. .next and node_modules are ignored. package-lock.json remains absent; do not use npm ci until a real lockfile is generated and validated.
+- **Risks / follow-ups:** ESLint configuration and CI lint step are being introduced; resolve any newly exposed lint findings before merging. Add bundle-size and dependency-vulnerability reporting in a later CI hardening pass.
+- **Next:** Validate lint, tests, production build, and preview; complete real-device QA.
+ 
 ## Cycle 003 — Storage recovery reconciliation and reliability checks
 - **Status:** Automated CI passed; Vercel preview READY; awaiting review/merge and real-device QA.
 - **Date:** 2026-12-15
