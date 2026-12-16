@@ -7,7 +7,7 @@ type Tx={id:number;name:string;category:string;date:string;amount:number;type:"i
 type Budget={category:string;limit:number;spent:number;color:string};
 const initial:Tx[]=[];
 const initialBudgets:Budget[]=[{category:"Housing",limit:1600,spent:1450,color:"#7c83f6"},{category:"Groceries",limit:500,spent:286,color:"#35b99a"},{category:"Dining",limit:220,spent:164,color:"#f0a45b"},{category:"Transport",limit:180,spent:92,color:"#61a8e8"},{category:"Entertainment",limit:120,spent:68,color:"#d58bc8"}];
-const initialGoals:{name:string;saved:number;target:number;icon:string}=[];
+const initialGoals:Array<{name:string;saved:number;target:number;icon:string}>=[];
 const fmt=(n:number)=>new Intl.NumberFormat("en-CA",{style:"currency",currency:"CAD"}).format(n);
 const icons:Record<string,LucideIcon>={Groceries:ShoppingBag,Housing:House,Transport:Car,Dining:Utensils,Entertainment:Clapperboard,Income:BriefcaseBusiness};
 export default function Home(){
